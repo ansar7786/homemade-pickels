@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Homemade Pickles & Snacks – Taste the Best</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  <!-- For standalone preview without Flask, uncomment below and comment above -->
+  <!-- <link rel="stylesheet" href="styles.css" /> -->
+  <meta name="description" content="Artisan homemade pickles and traditional snacks. Preserving Traditions, One Jar at a Time."/>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar">
+    <a href="{{ url_for('home') }}" class="nav-logo">
+      <!-- <a href="index.html" class="nav-logo"> -->
+      <span class="logo-icon">🫙</span>
+      <span>Pickles & Snacks</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="{{ url_for('home') }}" class="active">Home</a></li>
+      <li><a href="{{ url_for('products') }}">Products</a></li>
+      <!-- <li><a href="index.html" class="active">Home</a></li> -->
+      <!-- <li><a href="products.html">Products</a></li> -->
+      <li><a href="#">Login</a></li>
+      <li>
+        <a href="#" class="nav-cart">
+          🛒 Cart
+          <span class="cart-badge">3</span>
+        </a>
+      </li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-grid-overlay"></div>
+
+    <div class="hero-container">
+      <!-- Left: Copy -->
+      <div class="hero-copy">
+        <div class="hero-badge">
+          ✦ Handcrafted with Love
+        </div>
+        <h1 class="hero-title">
+          Homemade Pickles
+          <span class="accent-line">&amp; Snacks</span>
+          <span style="display:block; font-size:0.55em; color:var(--platinum-dim); font-weight:400; margin-top:0.25rem;">Taste the Best.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Preserving Traditions, One Jar at a Time
+        </p>
+
+        <div class="hero-features">
+          <div class="hero-feature">
+            <span>🌿</span>
+            <span>All Natural</span>
+          </div>
+          <div class="hero-feature">
+            <span>🏡</span>
+            <span>Homemade</span>
+          </div>
+          <div class="hero-feature">
+            <span>📦</span>
+            <span>Pan India Delivery</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="{{ url_for('products') }}" class="btn btn-primary">
+          <!-- <a href="products.html" class="btn btn-primary"> -->
+            Browse Products
+            <span>→</span>
+          </a>
+          <a href="#featured" class="btn btn-secondary">
+            Our Story
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Jar Showcase -->
+      <div class="hero-visual">
+        <div class="float-badge float-badge-1">
+          ⭐ 4.9 Rated
+        </div>
+        <div class="float-badge float-badge-2">
+          🌱 Eco Packaging
+        </div>
+
+        <div class="hero-jar-showcase">
+          <div class="jar-grid">
+            <div class="jar-item">
+              <span class="jar-emoji">🥭</span>
+              <div class="jar-name">Mango Pickle</div>
+              <div class="jar-price">₹199</div>
+            </div>
+            <div class="jar-item">
+              <span class="jar-emoji">🍋</span>
+              <div class="jar-name">Lemon Pickle</div>
+              <div class="jar-price">₹149</div>
+            </div>
+            <div class="jar-item featured">
+              <span class="jar-emoji">🌿</span>
+              <div>
+                <div class="jar-name">Gongura Pickle</div>
+                <div class="jar-desc">Andhra's finest sorrel pickle</div>
+                <div class="jar-price">₹229</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="stat-number">500+</span>
+              <span class="stat-label">Happy Customers</span>
+            </div>
+            <div class="hero-stat">
+              <span class="stat-number">12+</span>
+              <span class="stat-label">Varieties</span>
+            </div>
+            <div class="hero-stat">
+              <span class="stat-number">5★</span>
+              <span class="stat-label">Reviews</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURES STRIP ========== -->
+  <div class="features-strip">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">🚚</div>
+          <div>
+            <h4>Free Delivery</h4>
+            <p>On orders above ₹499</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🌿</div>
+          <div>
+            <h4>100% Natural</h4>
+            <p>No preservatives or additives</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🏠</div>
+          <div>
+            <h4>Homemade</h4>
+            <p>Traditional family recipes</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🔒</div>
+          <div>
+            <h4>Secure Packaging</h4>
+            <p>Leak-proof & eco-friendly</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FEATURED PRODUCTS ========== -->
+  <section class="section" id="featured">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">⸻ Our Bestsellers</div>
+        <h2 class="section-title">Crafted with Care,<br>Packed with Flavour</h2>
+        <p class="section-subtitle">From tangy pickles to crispy snacks — each batch made fresh in small quantities.</p>
+      </div>
+
+      <div class="products-grid">
+
+        <!-- Mango Pickle -->
+        <div class="product-card">
+          <div class="product-image">
+            <span class="product-emoji">🥭</span>
+            <span class="product-badge">Bestseller</span>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Pickle</div>
+            <div class="product-name">Mango Pickle</div>
+            <p class="product-desc">Sun-dried raw mango pieces in aromatic mustard oil with hand-ground spices.</p>
+            <div class="product-footer">
+              <div class="product-price">₹199 <span>/ 250g</span></div>
+              <a href="{{ url_for('products') }}" class="btn btn-primary btn-sm">Order Now</a>
+              <!-- <a href="products.html" class="btn btn-primary btn-sm">Order Now</a> -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Lemon Pickle -->
+        <div class="product-card">
+          <div class="product-image">
+            <span class="product-emoji">🍋</span>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Pickle</div>
+            <div class="product-name">Lemon Pickle</div>
+            <p class="product-desc">Tangy whole lemons cured in salt and spices — a classic must-have with every meal.</p>
+            <div class="product-footer">
+              <div class="product-price">₹149 <span>/ 250g</span></div>
+              <a href="{{ url_for('products') }}" class="btn btn-primary btn-sm">Order Now</a>
+              <!-- <a href="products.html" class="btn btn-primary btn-sm">Order Now</a> -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Murukku -->
+        <div class="product-card">
+          <div class="product-image">
+            <span class="product-emoji">🥨</span>
+            <span class="product-badge">Crispy</span>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Snack</div>
+            <div class="product-name">Murukku</div>
+            <p class="product-desc">Crispy rice flour spirals seasoned with cumin and sesame — the ultimate tea-time snack.</p>
+            <div class="product-footer">
+              <div class="product-price">₹129 <span>/ 200g</span></div>
+              <a href="{{ url_for('products') }}" class="btn btn-primary btn-sm">Order Now</a>
+              <!-- <a href="products.html" class="btn btn-primary btn-sm">Order Now</a> -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Banana Chips -->
+        <div class="product-card">
+          <div class="product-image">
+            <span class="product-emoji">🍌</span>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Snack</div>
+            <div class="product-name">Banana Chips</div>
+            <p class="product-desc">Thinly sliced raw bananas fried in coconut oil — a Kerala favourite now at your doorstep.</p>
+            <div class="product-footer">
+              <div class="product-price">₹99 <span>/ 150g</span></div>
+              <a href="{{ url_for('products') }}" class="btn btn-primary btn-sm">Order Now</a>
+              <!-- <a href="products.html" class="btn btn-primary btn-sm">Order Now</a> -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-3" style="margin-top:2.5rem;">
+        <a href="{{ url_for('products') }}" class="btn btn-secondary">
+        <!-- <a href="products.html" class="btn btn-secondary"> -->
+          View All Products →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA BANNER ========== -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <div class="cta-emoji-row">🫙 🌶️ 🥭 🍋 🌿</div>
+        <h2>Taste the <em>Difference</em><br>of Homemade</h2>
+        <p>Every jar tells a story of tradition, patience, and love. Order now and experience authentic flavours delivered to your home.</p>
+        <a href="{{ url_for('products') }}" class="btn btn-primary" style="font-size:1rem; padding:1rem 2.5rem;">
+        <!-- <a href="products.html" class="btn btn-primary" style="font-size:1rem; padding:1rem 2.5rem;"> -->
+          Shop Now &nbsp; →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">⸻ Customer Love</div>
+        <h2 class="section-title">What Our Customers Say</h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The Mango Pickle reminded me of my grandmother's recipe. Absolutely authentic taste. Will definitely order again!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👩</div>
+            <div>
+              <div class="author-name">Priya Sharma</div>
+              <div class="author-location">Hyderabad, India</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Gongura pickle is absolutely divine! The sourness is perfectly balanced with spices. Packaging was very secure."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👨</div>
+            <div>
+              <div class="author-name">Ravi Kumar</div>
+              <div class="author-location">Bangalore, India</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Banana chips are incredibly fresh and crispy. Loved the coconut oil flavour. Best online snack I've ordered!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👩</div>
+            <div>
+              <div class="author-name">Meena Nair</div>
+              <div class="author-location">Chennai, India</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <div class="nav-logo" style="font-size:1.2rem; margin-bottom:0.5rem;">
+            <span>🫙</span> Pickles & Snacks
+          </div>
+          <p>Handcrafted pickles and traditional snacks made with love, using time-tested recipes passed down through generations.</p>
+          <div class="footer-social">
+            <div class="social-btn" title="Instagram">📸</div>
+            <div class="social-btn" title="Facebook">👥</div>
+            <div class="social-btn" title="WhatsApp">💬</div>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="{{ url_for('home') }}">→ Home</a></li>
+            <li><a href="{{ url_for('products') }}">→ Products</a></li>
+            <!-- <li><a href="index.html">→ Home</a></li> -->
+            <!-- <li><a href="products.html">→ Products</a></li> -->
+            <li><a href="#">→ About Us</a></li>
+            <li><a href="#">→ My Orders</a></li>
+          </ul>
+        </div>
+
+        <!-- About -->
+        <div class="footer-col">
+          <h4>About</h4>
+          <ul>
+            <li><a href="#">→ Our Story</a></li>
+            <li><a href="#">→ Ingredients</a></li>
+            <li><a href="#">→ Process</a></li>
+            <li><a href="#">→ Blog</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item">
+            <span class="contact-icon">📍</span>
+            <span>Hyderabad, Telangana, India</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="contact-icon">📞</span>
+            <span>+91 98765 43210</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="contact-icon">✉️</span>
+            <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="9cf4f9f0f0f3dcecf5fff7f0f9effdf2f8eff2fdfff7efb2f5f2">[email&#160;protected]</a></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Eco Banner -->
+      <div class="eco-banner">
+        <div class="eco-icon">♻️</div>
+        <p>
+          <strong>🌱 Committed to Eco-Friendly Packaging</strong>
+          All our products are packed in recyclable glass jars and biodegradable materials. We believe great taste should never come at the cost of our planet.
+        </p>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom">
+        <p>© 2025 Homemade Pickles & Snacks. Made with ❤️ in India.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Refund Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Hamburger toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Navbar scroll shadow
+    const navbar = document.qu

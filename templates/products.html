@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products – Homemade Pickles & Snacks</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  <!-- For standalone preview without Flask, uncomment below and comment above -->
+  <!-- <link rel="stylesheet" href="styles.css" /> -->
+  <meta name="description" content="Browse our full range of homemade pickles and traditional snacks. Mango Pickle, Gongura, Murukku, Banana Chips and more."/>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar">
+    <a href="{{ url_for('home') }}" class="nav-logo">
+    <!-- <a href="index.html" class="nav-logo"> -->
+      <span class="logo-icon">🫙</span>
+      <span>Pickles & Snacks</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('products') }}" class="active">Products</a></li>
+      <!-- <li><a href="index.html">Home</a></li> -->
+      <!-- <li><a href="products.html" class="active">Products</a></li> -->
+      <li><a href="#">Login</a></li>
+      <li>
+        <a href="#" class="nav-cart">
+          🛒 Cart
+          <span class="cart-badge">3</span>
+        </a>
+      </li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ========== PAGE HEADER ========== -->
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="{{ url_for('home') }}">Home</a>
+        <!-- <a href="index.html">Home</a> -->
+        <span>/</span>
+        <span>Products</span>
+      </div>
+      <h1>Our <span class="text-accent">Product Catalog</span></h1>
+      <p>Small-batch, handcrafted goodness — straight from our kitchen to yours.</p>
+    </div>
+  </div>
+
+  <!-- ========== CATALOG BODY ========== -->
+  <main style="background: var(--bg); padding-bottom: 5rem;">
+    <div class="container">
+
+      <!-- Toolbar -->
+      <div class="catalog-toolbar" style="padding-top:2.5rem;">
+        <div class="filter-pills">
+          <button class="filter-pill active" onclick="filterProducts(this, 'all')">All Products</button>
+          <button class="filter-pill" onclick="filterProducts(this, 'pickle')">🫙 Pickles</button>
+          <button class="filter-pill" onclick="filterProducts(this, 'snack')">🍿 Snacks</button>
+          <button class="filter-pill" onclick="filterProducts(this, 'combo')">🎁 Combos</button>
+        </div>
+        <select class="sort-select" id="sortSelect" onchange="sortProducts(this.value)">
+          <option value="">Sort By</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+
+      <!-- ── PICKLES SECTION ── -->
+      <section class="catalog-section" data-category="pickle">
+        <div class="catalog-section-header">
+          <h2>🫙 <span class="text-accent">Pickles</span></h2>
+          <div class="section-line"></div>
+          <span style="font-size:0.8rem; color:var(--platinum-dim); white-space:nowrap;">3 products</span>
+        </div>
+
+        <div class="products-grid" id="picklesGrid">
+
+          <!-- Mango Pickle -->
+          <div class="product-card" data-category="pickle" data-price="199" data-name="Mango Pickle">
+            <div class="product-image" style="background: linear-gradient(135deg, #14213d, #1f3460);">
+              <span class="product-emoji">🥭</span>
+              <span class="product-badge">Bestseller</span>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Pickle · Tangy &amp; Spicy</div>
+              <div class="product-name">Mango Pickle</div>
+              <p class="product-desc">Sun-dried raw mango pieces slow-cured in aromatic mustard oil with a blend of hand-ground spices. Rich, tangy, and deeply flavourful.</p>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+                <span style="font-size:0.7rem; background:rgba(252,163,17,0.1); color:var(--accent); padding:0.2rem 0.6rem; border-radius:100px; border:1px solid rgba(252,163,17,0.2);">Spice Level: 🌶️🌶️</span>
+                <span style="font-size:0.7rem; background:rgba(74,222,128,0.08); color:#4ade80; padding:0.2rem 0.6rem; border-radius:100px; border:1px solid rgba(74,222,128,0.2);">Oil-based</span>
+              </div>
+              <div class="product-footer">
+                <div class="product-price">₹199 <span>/ 250g</span></div>
+                <button class="btn btn-primary btn-sm" onclick="addToCart(this, 'Mango Pickle')">Order Now</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lemon Pickle -->
+          <div class="product-card" data-category="pickle" data-price="149" data-name="Lemon Pickle">
+            <div class="product-image" style="background: linear-gradient(135deg, #1a1a10, #2a2a10);">
+              <span class="product-emoji">🍋</span>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Pickle · Classic</div>
+              <div class="product-name">Lemon Pickle</div>
+              <p class="product-desc">Whole lemons cured in rock salt and a medley of warming spices. Aged to perfection for a tangy punch that complements every meal.</p>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+                <span style="font-size:0.7rem; background:rgba(252,163,17,0.1); color:var(--accent); padding:0.2rem 0.6rem; border-radius:100px; border:1px solid rgba(252,163,17,0.2);">Spice Level: 🌶️</span>
+                <span style="font-size:0.7rem; background:rgba(74,222,128,0.08); color:#4ade80; padding:0.2rem 0.6rem; border-radius:100px; border:1px solid rgba(74,222,128,0.2);">Salt-cured</span>
+              </div>
+              <div class="product-footer">
+                <div class="product-price">₹149 <span>/ 250g</span></div>
+                <button class="btn btn-primary btn-sm" onclick="addToCart(this, 'Lemon Pickle')">Order Now</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gongura Pickle -->
+          <div class="product-card" data-category="pickle" data-price="229" data-name="Gongura Pickle">
+            <div class="product-image" style="background: linear-gradient(135deg, #0d1f0d, #1a2e1a);">
+              <span class="product-emoji">🌿</span>
+              <span class="product-badge">Regional Special</span>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Pickle · Andhra Special</div>
+              <div class="product-name">Gongura Pickle</div>
+              <p class="product-desc">Authentic Andhra sorrel (gongura) leaves cooked down with chillies and sesame. Bold, sour, and utterly addictive.</p>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+                <span style="font-size:0.7rem; background:rgba(252,163,17,0.1); color:var(--accent); padding:0.2rem 0.6rem; border-radius:100px; border:1px solid rgba(252,163,17,0.2);">Spice Level: 🌶️🌶️🌶️</span>
+                <span style="font-size:0.7rem; background:rgba(74,222,128,0.08); color:#4ade80; padding:0.2rem 0.6rem; border-radius:100px; border:1px solid rgba(74,222,128,0.2);">Vegan</span>
+              </div>
+              <div class="product-footer">
+                <div class="product-price">₹229 <span>/ 250g</span></div>
+                <button class="btn btn-primary btn-sm" onclick="addToCart(this, 'Gongura Pickle')">Order Now</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── SNACKS SECTION ── -->
+      <section class="catalog-section" data-category="snack">
+        <div class="catalog-section-header">
+          <h2>🍿 <span class="text-accent">Snacks</span></h2>
+          <div class="section-line"></div>
+          <span style="font-size:0.8rem; color:var(--platinum-dim); white-space:nowrap;">2 products</span>
+        </div>
+
+        <div class="products-grid" id="snacksGrid">
+
+          <!-- Murukku -->
+          <div class="product-card" data-category="snack" data-price="129" data-name="Murukku">
+            <div class="product-image" style="background: linear-gradient(135deg, #1a110a, #2a1f10);">
+              <span class="product-emoji">🥨</span>
+              <span class="product-badge">Crispy</span>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Snack · South Indian</div>
+              <div class="product-name">Murukku</div>
+              <p class="product-desc">Crispy, crunchy spirals made from rice flour and black sesame, seasoned with cumin. The perfect tea-time companion that's impossible to put down.</p>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+                <span style="font-size:0.7rem; background:rgba(252,163,17,0.1); color:var(--accent); padding:0.2rem 0.6rem; border-radius:100px; border:1px solid rgba(252,163,17,0.2);">Crunchy</span>
+                <span style="font-size:0.7rem; background:rgba(74,222,128,0.08); color:#4ade80; padding:0.2rem 0.6rem; border-radius:100px; border:1px solid rgba(74,222,128,0.2);">Gluten-free</span>
+              </div>
+              <div class="product-footer">
+                <div class="product-price">₹129 <span>/ 200g</span></div>
+                <button class="btn btn-primary btn-sm" onclick="addToCart(this, 'Murukku')">Order Now</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Banana Chips -->
+          <div class="product-card" data-category="snack" data-price="99" data-name="Banana Chips">
+            <div class="product-image" style="background: linear-gradient(135deg, #1a1500, #2a2200);">
+              <span class="product-emoji">🍌</span>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Snack · Kerala Style</div>
+              <div class="product-name">Banana Chips</div>
+              <p class="product-desc">Thinly sliced raw Nendran bananas, fried golden in pure coconut oil with a hint of turmeric and salt. A Kerala classic with every crunch.</p>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+                <span style="font-size:0.7rem; background:rgba(252,163,17,0.1); color:var(--accent); padding:0.2rem 0.6rem; border-radius:100px; border:1px solid rgba(252,163,17,0.2);">Coconut Oil</span>
+                <span style="font-size:0.7rem; background:rgba(74,222,128,0.08); color:#4ade80; padding:0.2rem 0.6rem; border-radius:100px; border:1px solid rgba(74,222,128,0.2);">No Additives</span>
+              </div>
+              <div class="product-footer">
+                <div class="product-price">₹99 <span>/ 150g</span></div>
+                <button class="btn btn-primary btn-sm" onclick="addToCart(this, 'Banana Chips')">Order Now</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── COMBOS SECTION ── -->
+      <section class="catalog-section" data-category="combo">
+        <div class="catalog-section-header">
+          <h2>🎁 <span class="text-accent">Gift Combos</span></h2>
+          <div class="section-line"></div>
+          <span style="font-size:0.8rem; color:var(--platinum-dim); white-space:nowrap;">2 products</span>
+        </div>
+
+        <div class="products-grid">
+
+          <!-- Pickle Trio -->
+          <div class="product-card" data-category="combo" data-price="549" data-name="Pickle Trio">
+            <div class="product-image" style="background: linear-gradient(135deg, #14213d, #0a1020); position:relative;">
+              <span class="product-emoji" style="font-size:3rem; letter-spacing:4px;">🥭🍋🌿</span>
+              <span class="product-badge" style="background:#4ade80; color:#000;">Save ₹78</span>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Combo · Best Value</div>
+              <div class="product-name">Pickle Trio Box</div>
+              <p class="product-desc">All 3 of our signature pickles — Mango, Lemon & Gongura — in a beautifully gifted box. Perfect for gifting or stocking up.</p>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+                <span style="font-size:0.7rem; background:rgba(74,222,128,0.08); color:#4ade80; padding:0.2rem 0.6rem; border-radius:100px; border:1px solid rgba(74,222,128,0.2);">🎁 Gift Ready</span>
+                <span style="font-size:0.7rem; background:rgba(252,163,17,0.1); color:var(--accent); padding:0.2rem 0.6rem; border-radius:100px; border:1px solid rgba(252,163,17,0.2);">Best Seller</span>
+              </div>
+              <div class="product-footer">
+                <div class="product-price">₹549 <span style="text-decoration:line-through; color:var(--platinum-dim);">₹627</span></div>
+                <button class="btn btn-primary btn-sm" onclick="addToCart(this, 'Pickle Trio Box')">Order Now</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Snack Attack -->
+          <div class="product-card" data-category="combo" data-price="199" data-name="Snack Attack Combo">
+            <div class="product-image" style="background: linear-gradient(135deg, #1a1100, #2a1e00);">
+              <span class="product-emoji" style="font-size:3rem; letter-spacing:4px;">🥨🍌</span>
+              <span class="product-badge" style="background:#4ade80; color:#000;">Save ₹29</span>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Combo · Snack Pack</div>
+              <div class="product-name">Snack Attack Combo</div>
+              <p class="product-desc">Murukku + Banana Chips together in one irresistible pack. The ultimate munch combo for movie nights, road trips, or any time.</p>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+                <span style="font-size:0.7rem; background:rgba(74,222,128,0.08); color:#4ade80; padding:0.2rem 0.6rem; border-radius:100px; border:1px solid rgba(74,222,128,0.2);">🎁 Gift Ready</span>
+              </div>
+              <div class="product-footer">
+                <div class="product-price">₹199 <span style="text-decoration:line-through; color:var(--platinum-dim);">₹228</span></div>
+                <button class="btn btn-primary btn-sm" onclick="addToCart(this, 'Snack Attack Combo')">Order Now</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo" style="font-size:1.2rem; margin-bottom:0.5rem;">
+            <span>🫙</span> Pickles & Snacks
+          </div>
+          <p>Handcrafted pickles and traditional snacks made with love, using time-tested recipes passed down through generations.</p>
+          <div class="footer-social">
+            <div class="social-btn">📸</div>
+            <div class="social-btn">👥</div>
+            <div class="social-btn">💬</div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="{{ url_for('home') }}">→ Home</a></li>
+            <li><a href="{{ url_for('products') }}">→ Products</a></li>
+            <!-- <li><a href="index.html">→ Home</a></li> -->
+            <!-- <li><a href="products.html">→ Products</a></li> -->
+            <li><a href="#">→ About Us</a></li>
+            <li><a href="#">→ My Orders</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>About</h4>
+          <ul>
+            <li><a href="#">→ Our Story</a></li>
+            <li><a href="#">→ Ingredients</a></li>
+            <li><a href="#">→ Process</a></li>
+            <li><a href="#">→ Blog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item">
+            <span class="contact-icon">📍</span>
+            <span>Hyderabad, Telangana, India</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="contact-icon">📞</span>
+            <span>+91 98765 43210</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="contact-icon">✉️</span>
+            <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ddb5b8b1b1b29dadb4beb6b1b8aebcb3b9aeb3bcbeb6aef3b4b3">[email&#160;protected]</a></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Eco Banner -->
+      <div class="eco-banner">
+        <div class="eco-icon">♻️</div>
+        <p>
+          <strong>🌱 Committed to Eco-Friendly Packaging</strong>
+          All our products are packed in recyclable glass jars and biodegradable materials. We believe great taste should never come at the cost of our planet.
+        </p>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 Homemade Pickles & Snacks. Made with ❤️ in India.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Refund Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart toast -->
+  <div id="cartToast" style="
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--navy); border: 1px solid var(--accent);
+    color: var(--platinum); padding: 1rem 1.5rem;
+    border-radius: 12px; font-size: 0.875rem; font-weight: 500;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    opacity: 0; pointer-events: none;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    z-index: 9999;
+    max-width: 280px;
+  "></div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Hamburger
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Cart counter
+    let cartCount = 3;
+
+    // Add to cart
+    function addToCart(btn, name) {
+      cartCount++;
+      document.querySelector('.cart-badge').textContent = cartCount;
+
+      // Button feedback
+      const original = btn.textContent;
+      btn.textContent = '✓ Added!';
+      btn.style.background = '#4ade80';
+      btn.style.color = '#000';
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.style.background = '';
+        btn.style.color = '';
+      }, 1500);
+
+      // Toast
+      const toast = document.getElementById('cartToast');
+      toast.textContent = `🛒 ${name} added to cart!`;
+      toast.style.opacity = '1';
+      toast.style.transform = 'translateY(0)';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+      }, 2500);
+    }
+
+    // Filter products
+    function filterProducts(btn, category) {
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+
+      const sections = document.querySelectorAll('.catalog-section');
+      sections.forEach(section => {
+        if (category === 'all' || section.dataset.category === category) {
+          section.style.display = '';
+        } else {
+          section.style.display = 'none';
+        }
+      });
+    }
+
+    // Sort (basic visual sort)
+    function sortProducts(val) {
+      if (!val) return;
+      const grids = document.querySelectorAll('.products-grid');
+      grids.forEach(grid => {
+        const cards = Array.from(grid.querySelectorAll('.product-card'));
+        cards.sort((a, b) => {
+          if (val === 'price-asc') return parseInt(a.dataset.price) - parseInt(b.dataset.price);
+          if (val === 'price-desc') return parseInt(b.dataset.price) - parseInt(a.dataset.price);
+          if (val === 'name') return a.dataset.name.localeCompare(b.dataset.name);
+          return 0;
+        });
+        cards.forEach(card => grid.appendChild(card));
+      });
+    }
+
+    // Navbar scroll
+    const navbar = document.que
